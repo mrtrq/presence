@@ -12,7 +12,7 @@ export const work: Entry[] = [
     slug: "audit-systems",
     title: "Audit Management Systems",
     kind: "build",
-    meta: "Software engineer · BDO Indonesia",
+    meta: "Past Work Experience",
     body: [
       "At BDO Indonesia I worked on audit management systems software for two different financial institutions, and they asked for opposite kinds of work.",
       "For the first client, I'm building one from the ground up: a Windows desktop application written in C# on .NET. It covers the audit process end to end, sends email notifications automatically, and produces the audit reports.",

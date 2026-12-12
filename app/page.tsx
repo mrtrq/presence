@@ -14,8 +14,8 @@ export default function HomePage() {
           Hi! I&apos;m Tarreq
         </h1>
         <p className="lede">
-          Currently, I am working as a software
-          engineer at BDO in Indonesia. I love to read books, especially when accompanied by a cup of tea. 
+          Currently, I am working as an application developer
+          at Bayer Indonesia. I love to read books, especially when accompanied by a cup of tea. 
         </p>
         <div className="row">
           <Link className="btn y" href="/work">
