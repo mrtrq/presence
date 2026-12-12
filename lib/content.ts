@@ -54,6 +54,16 @@ export const interestKinds: Kind[] = [
 
 export const writing: Entry[] = [
   {
+    slug: "computational-imaging-priors",
+    title: "How Not to Hallucinate a Black Hole",
+    kind: "story",
+    meta: "Python experiment · Computational imaging",
+    body: [
+      "Sparse 2D Fourier sampling, L-BFGS-B optimization, and a four-shape stress test showing how computational imaging priors fill missing measurements without inventing fake structure.",
+    ],
+    link: { label: "Read the experiment", href: "/blog/computational-imaging-priors" },
+  },
+  {
     slug: "exoplanet-atlas",
     title: "What kind of exoplanets did we learn to see?",
     kind: "story",

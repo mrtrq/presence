@@ -37,4 +37,18 @@ export const work: Entry[] = [
       external: true,
     },
   },
+  {
+    slug: "computational-imaging-priors",
+    title: "How Not to Hallucinate a Black Hole",
+    kind: "research",
+    meta: "Computational imaging · Python experiment",
+    body: [
+      "Radio telescopes like the Event Horizon Telescope do not record pixels. They record sparse, noisy fragments of a 2D Fourier transform, leaving most of the measurement plane empty.",
+      "A Python simulation was built with numpy and L-BFGS-B optimization to test how priors break ties when 72.5% of Fourier space is missing, and how easily a biased prior can carve a fake black hole shadow into a solid flat disk.",
+    ],
+    link: {
+      label: "Read the experiment",
+      href: "/blog/computational-imaging-priors",
+    },
+  },
 ];

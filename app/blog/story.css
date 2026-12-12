@@ -341,6 +341,60 @@
   --paper: var(--y);
 }
 
+/* figures, formulas, code & tables inside stories */
+.story-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.story-caption {
+  margin: 12px 2px 2px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  opacity: 0.84;
+}
+.story-formula {
+  margin: 1.1rem 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font: 600 0.98rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.story-code {
+  margin: 1.1rem 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 400 0.88rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.story-code code {
+  font: inherit;
+}
+.story-table-wrap {
+  margin: 1.2rem 0 1.8rem;
+  overflow-x: auto;
+  padding: 10px 14px;
+}
+.story-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 0.95rem/1.45 var(--font-display), system-ui, sans-serif;
+}
+.story-table th,
+.story-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1.5px solid rgba(23, 54, 38, 0.16);
+}
+.story-table th {
+  font-weight: 800;
+  border-bottom: 2px solid #173626;
+}
+.story-table tr:last-child td {
+  border-bottom: none;
+}
+.story-table code {
+  font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @media (max-width: 820px) {
   .article-grid,
   .metric-grid,
