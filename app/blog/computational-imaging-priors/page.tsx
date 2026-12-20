@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { ArticleReadingBar } from "@/components/ArticleReadingBar";
+import { KeepReading } from "@/components/KeepReading";
 import { ConvergenceExplorer } from "./ConvergenceExplorer";
 
 export const metadata: Metadata = {
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
 export default function ComputationalImagingPriorsPage() {
   return (
     <article className="article-shell">
+      <ArticleReadingBar
+        title="How Not to Hallucinate a Black Hole"
+        readTime="6 min read"
+      />
       <header className="article-hero">
-        <Link href="/work" className="article-back">
-          Back to work
-        </Link>
         <p className="article-kicker">Computational imaging · Python experiment</p>
         <h1>How Not to Hallucinate a Black Hole</h1>
         <p className="article-lede">
@@ -329,6 +331,8 @@ export default function ComputationalImagingPriorsPage() {
           </ul>
         </section>
       </div>
+
+      <KeepReading currentSlug="computational-imaging-priors" />
     </article>
   );
 }

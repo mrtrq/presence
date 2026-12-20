@@ -6,13 +6,14 @@ import { Planet } from "./Doodles";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
+  { href: "/writings", label: "Writings" },
   { href: "/books", label: "Books" },
   { href: "/contact", label: "Contact" },
 ];
 
 function sectionOf(pathname: string) {
   const first = "/" + (pathname.split("/")[1] ?? "");
+  if (first === "/blog") return "/writings";
   return first === "/" ? "/" : first;
 }
 
@@ -34,6 +35,7 @@ export function Dock() {
         <Link
           key={l.href}
           href={l.href}
+          prefetch={true}
           className="btn"
           aria-current={active === l.href ? "page" : undefined}
         >

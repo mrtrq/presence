@@ -18,8 +18,8 @@ export default function HomePage() {
           at Bayer Indonesia. I love to read books, especially when accompanied by a cup of tea. 
         </p>
         <div className="row">
-          <Link className="btn y" href="/work">
-            Browse my works
+          <Link className="btn y" href="/writings">
+            Browse my writings
           </Link>
           <Link className="btn" href="/contact">
             Get in touch
