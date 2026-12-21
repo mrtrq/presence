@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
+import { AiAcknowledgement } from "@/components/AiAcknowledgement";
 import { ArticleReadingBar } from "@/components/ArticleReadingBar";
 import { KeepReading } from "@/components/KeepReading";
 import { MarkdownBody } from "@/components/MarkdownBody";
@@ -96,6 +97,7 @@ export default async function WorkEntry({
           </div>
         )}
 
+        <AiAcknowledgement />
         <KeepReading currentSlug={item.slug} />
       </article>
     </section>

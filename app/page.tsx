@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Gargantua, Star, Squiggle } from "@/components/Doodles";
+import { EarthGlobe, Gargantua, Star, Squiggle } from "@/components/Doodles";
 import { books } from "@/lib/books";
 
 export default function HomePage() {
@@ -19,7 +19,7 @@ export default function HomePage() {
         </p>
         <div className="row">
           <Link className="btn y" href="/writings">
-            Browse my writings
+            Browse writings
           </Link>
           <Link className="btn" href="/contact">
             Get in touch
@@ -28,11 +28,11 @@ export default function HomePage() {
       </div>
 
       <div className="fl">
-        <div className="blob" />
-        {/* in Space mode the blob gives way to Gargantua */}
+        <EarthGlobe className="earth" />
+        {/* in Space mode Earth gives way to Gargantua */}
         <Gargantua className="bh" />
-        <Star className="dd" style={{ top: "6%", left: "46%" }} />
-        <Squiggle className="dd" style={{ bottom: "2%", left: "14%" }} />
+        <Star className="dd" style={{ top: "6%", right: "8%" }} />
+        <Squiggle className="dd" style={{ bottom: "6%", left: "10%" }} />
 
         <figure className="card photo" style={{ margin: 0 }}>
           <Image
@@ -43,14 +43,6 @@ export default function HomePage() {
             sizes="220px"
           />
         </figure>
-
-        <article className="card now note on-y">
-          <h3>Right now</h3>
-          <p>
-            Working as a software engineer, and reading the sky through
-            exoplanet data.
-          </p>
-        </article>
 
         {latest && (
           <Link className="card late on-s" href="/books">

@@ -42,6 +42,134 @@ export function Squiggle({ className, style }: DoodleProps) {
 }
 
 /**
+ * Earth globe for Home (Light mode), drawn in the same marker-ink style as
+ * Gargantua. Continents and clouds tile seamlessly across 200 units so they
+ * drift slowly without a jump, and pause under prefers-reduced-motion.
+ */
+function EarthLandmarks() {
+  return (
+    <g fill="var(--g)" stroke="var(--ink)" strokeWidth="2.2" strokeLinejoin="round">
+      {/* Americas-like western landmass */}
+      <path d="M18 68c9-10 25-11 33-3 6 6 3 16-4 21-6 4-11 7-9 15 2 8 12 11 15 19 4 11-4 28-14 33-9 4-17-5-19-15-2-9-5-17-9-25-5-10-4-34 7-45z" />
+      {/* Eurasia + Africa-like eastern landmass */}
+      <path d="M88 58c16-9 44-8 58 2 10 7 12 20 5 29-7 8-19 7-26 14-6 6-4 17 2 24 7 8 4 24-6 31-10 7-22 2-26-10-3-10-1-20-7-28-8-10-18-13-20-26-2-14 6-28 20-36z" />
+      {/* Island arc */}
+      <path d="M162 128c8-5 20-3 24 5 4 8-3 18-12 19-10 1-18-6-17-15 0-4 2-7 5-9z" />
+      <path d="M148 106c5-3 12-1 14 4 2 4-2 9-7 9-5 1-10-3-10-8 0-2 1-4 3-5z" />
+    </g>
+  );
+}
+
+function EarthCloudLayer() {
+  return (
+    <g fill="var(--cr)" opacity="0.72">
+      <rect x="24" y="84" width="38" height="9" rx="4.5" />
+      <rect x="108" y="68" width="46" height="8" rx="4" />
+      <rect x="74" y="136" width="42" height="9" rx="4.5" />
+      <rect x="152" y="114" width="30" height="7" rx="3.5" />
+    </g>
+  );
+}
+
+export function EarthGlobe({ className, style }: DoodleProps) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <clipPath id="earth-sphere-clip">
+          <circle cx="120" cy="120" r="78" />
+        </clipPath>
+      </defs>
+
+      {/* Far half of the tilted orbital ring, behind Earth */}
+      <g transform="rotate(-18 120 120)" fill="none" strokeLinecap="round">
+        <path
+          d="M16 120 A104 34 0 0 1 224 120"
+          stroke="var(--ink)"
+          strokeOpacity="0.32"
+          strokeWidth="2.2"
+          strokeDasharray="6 8"
+        />
+      </g>
+
+      {/* Clipped Earth body */}
+      <g clipPath="url(#earth-sphere-clip)">
+        <circle cx="120" cy="120" r="78" fill="var(--s)" />
+
+        {/* Subtle cartographic graticule lines */}
+        <g fill="none" stroke="var(--ink)" strokeOpacity="0.11" strokeWidth="1.4">
+          <ellipse cx="120" cy="120" rx="78" ry="26" />
+          <ellipse cx="120" cy="120" rx="78" ry="54" />
+          <line x1="42" y1="120" x2="198" y2="120" />
+        </g>
+
+        {/* Slowly rotating continents (two tiled copies across 200px) */}
+        <g className="earth-land">
+          <EarthLandmarks />
+          <g transform="translate(200 0)">
+            <EarthLandmarks />
+          </g>
+        </g>
+
+        {/* Slower drifting clouds for gentle atmospheric parallax */}
+        <g className="earth-clouds">
+          <EarthCloudLayer />
+          <g transform="translate(200 0)">
+            <EarthCloudLayer />
+          </g>
+        </g>
+
+        {/* Soft shading & sunlit edge highlight */}
+        <path
+          d="M162 52a78 78 0 0 1-94 122 82 82 0 0 0 94-122z"
+          fill="var(--ink)"
+          opacity="0.13"
+        />
+        <path
+          d="M66 78a64 64 0 0 1 38-24"
+          fill="none"
+          stroke="var(--cr)"
+          strokeOpacity="0.55"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Hand-drawn ink rim */}
+      <circle cx="120" cy="120" r="78" fill="none" stroke="var(--ink)" strokeWidth="3.4" />
+
+      {/* Near half of the orbital ring + subtle drifting orbital pulse */}
+      <g transform="rotate(-18 120 120)" fill="none" strokeLinecap="round">
+        <path
+          d="M224 120 A104 34 0 0 1 16 120"
+          stroke="var(--ink)"
+          strokeOpacity="0.45"
+          strokeWidth="2.2"
+          strokeDasharray="6 8"
+        />
+        <path
+          d="M224 120 A104 34 0 0 1 16 120"
+          stroke="var(--y)"
+          strokeWidth="3"
+          strokeDasharray="10 46"
+          className="earth-orbit-flow"
+        />
+      </g>
+
+      {/* Tiny warm moon perched quietly on the outer orbit */}
+      <circle
+        cx="213"
+        cy="90"
+        r="7"
+        fill="var(--y)"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+        className="earth-moon"
+      />
+    </svg>
+  );
+}
+
+/**
  * Stellar cast, drawn in the same marker style as the doodles above.
  * Fills use CSS custom properties so each scene can colour them.
  */

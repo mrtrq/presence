@@ -377,7 +377,51 @@ h1 {
   z-index: 2;
   width: 44px;
   height: 44px;
+  color: var(--ink);
+  opacity: 0.72;
+}
+:root[data-theme="space"] .fl .dd {
   color: var(--cr);
+  opacity: 0.85;
+}
+.fl .earth {
+  position: absolute;
+  inset: 2% 0 6% 12%;
+  width: 88%;
+  height: 92%;
+  pointer-events: none;
+}
+@keyframes earth-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200px);
+  }
+}
+@keyframes earth-orbit-flow {
+  to {
+    stroke-dashoffset: -112;
+  }
+}
+@keyframes earth-moon-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.earth-land {
+  animation: earth-drift 56s linear infinite;
+  will-change: transform;
+}
+.earth-clouds {
+  animation: earth-drift 74s linear infinite;
+  will-change: transform;
+}
+.earth-orbit-flow {
+  animation: earth-orbit-flow 14s linear infinite;
+}
+.earth-moon {
+  animation: earth-moon-bob 7s ease-in-out infinite;
 }
 
 /* master-detail (writing / interests / about) */
@@ -792,7 +836,11 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home .card {
+  .home .card,
+  .earth-land,
+  .earth-clouds,
+  .earth-orbit-flow,
+  .earth-moon {
     animation: none;
   }
   * {
@@ -835,6 +883,7 @@ h1 {
     --r: -0.6deg;
   }
   .fl .blob,
+  .fl .earth,
   .fl .photo,
   .fl .dd {
     display: none;
@@ -1485,11 +1534,12 @@ body {
   animation: bob 4s ease-in-out infinite;
 }
 
-/* home: Gargantua replaces the green blob, and the cards orbit it */
+/* home: Gargantua replaces Earth in space mode, and the cards orbit it */
 .bh {
   display: none;
 }
-:root[data-theme="space"] .fl .blob {
+:root[data-theme="space"] .fl .blob,
+:root[data-theme="space"] .fl .earth {
   display: none;
 }
 :root[data-theme="space"] .fl .bh {

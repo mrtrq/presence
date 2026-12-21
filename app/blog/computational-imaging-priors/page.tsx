@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AiAcknowledgement } from "@/components/AiAcknowledgement";
 import { ArticleReadingBar } from "@/components/ArticleReadingBar";
 import { KeepReading } from "@/components/KeepReading";
 import { ConvergenceExplorer } from "./ConvergenceExplorer";
@@ -332,6 +333,7 @@ export default function ComputationalImagingPriorsPage() {
         </section>
       </div>
 
+      <AiAcknowledgement />
       <KeepReading currentSlug="computational-imaging-priors" />
     </article>
   );
