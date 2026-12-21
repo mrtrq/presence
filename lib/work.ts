@@ -15,6 +15,7 @@ export type WorkItem = {
   kicker: string;
   summary: string;
   readTime: string;
+  date?: string;
   /** Direct destination for custom interactive stories (e.g. /blog/...). Defaults to /writings/[slug]. */
   href?: string;
   cover?: WorkCover;
@@ -37,6 +38,7 @@ export const work: WorkItem[] = [
     summary:
       "Radio telescopes like the Event Horizon Telescope do not record pixels — they capture sparse, noisy fragments of a 2D Fourier plane. A numpy and L-BFGS-B experiment testing how priors fill the missing 72.5% without inventing fake structure.",
     readTime: "6 min read",
+    date: "2026-11-01",
     href: "/blog/computational-imaging-priors",
     cover: {
       src: "/blog/computational-imaging-priors/blog_fig1_convergence.png",

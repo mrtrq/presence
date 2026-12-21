@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { work, workHref } from "@/lib/work";
+import { workHref } from "@/lib/work";
+import { getAllWritings } from "@/lib/writings";
 
 export function KeepReading({ currentSlug }: { currentSlug: string }) {
-  const others = work.filter((item) => item.slug !== currentSlug).slice(0, 3);
+  const others = getAllWritings()
+    .filter((item) => item.slug !== currentSlug)
+    .slice(0, 3);
   if (others.length === 0) return null;
 
   return (

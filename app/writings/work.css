@@ -165,6 +165,10 @@
   margin-bottom: 24px;
 }
 
+.work-view .work-lead-top:last-child {
+  margin-bottom: 0;
+}
+
 .work-view .work-lead-heading,
 .work-view .work-lead-aside {
   min-width: 0;
@@ -216,6 +220,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--rule);
+}
+
+.work-view .work-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.work-view .work-grid[data-count="1"] .work-card {
+  padding-inline: 0;
+  border-right: none;
+  border-bottom: none;
 }
 
 .work-view .work-card {

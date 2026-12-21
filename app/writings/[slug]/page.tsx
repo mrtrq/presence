@@ -3,11 +3,13 @@ import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { ArticleReadingBar } from "@/components/ArticleReadingBar";
 import { KeepReading } from "@/components/KeepReading";
-import { work, workKinds } from "@/lib/work";
+import { MarkdownBody } from "@/components/MarkdownBody";
+import { workKinds } from "@/lib/work";
+import { getAllWritings, getWritingBySlug } from "@/lib/writings";
 import "../../blog/story.css";
 
 export function generateStaticParams() {
-  return work.map((e) => ({ slug: e.slug }));
+  return getAllWritings().map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = work.find((e) => e.slug === slug);
+  const item = getWritingBySlug(slug);
   if (!item) return { title: "Writings · Tarreq" };
   return {
     title: `${item.title} · Tarreq`,
@@ -30,7 +32,7 @@ export default async function WorkEntry({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = work.find((e) => e.slug === slug);
+  const item = getWritingBySlug(slug);
 
   if (!item) notFound();
   if (item.href) redirect(item.href);
@@ -68,12 +70,17 @@ export default async function WorkEntry({
           </section>
         )}
 
-        {item.body && item.body.length > 0 && (
-          <div className="article-copy">
-            {item.body.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
+        {item.markdown ? (
+          <MarkdownBody content={item.markdown} />
+        ) : (
+          item.body &&
+          item.body.length > 0 && (
+            <div className="article-copy">
+              {item.body.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          )
         )}
 
         {item.link && (

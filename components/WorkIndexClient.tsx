@@ -123,7 +123,7 @@ export function WorkIndexClient({
       )}
 
       {rest.length > 0 && (
-        <div className="work-grid">
+        <div className="work-grid" data-count={rest.length}>
           {rest.map((item) => (
             <Link
               key={item.slug}
