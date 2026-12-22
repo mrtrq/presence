@@ -5,20 +5,27 @@ export type Topic = {
   tone: "y" | "s" | "c";
 };
 
-// One card per reason to write (shown as information, not buttons). Edit the words here; the Contact page picks
-// them up. Two or three cards fit without scrolling.
+// Reasons to write, rendered as a crisp hairline editorial list on /contact.
 export const topics: Topic[] = [
   {
-    id: "build",
-    title: "Build & Research",
+    id: "research",
+    title: "Research & Computational Imaging",
     blurb:
-      "Let's try to replicate experiments, do prototyping, or create a MVP",
-    tone: "c",
+      "Inverse problems, astronomy datasets, scientific ML, or reproducing a paper together.",
+    tone: "s",
+  },
+  {
+    id: "build",
+    title: "Software & Prototypes",
+    blurb:
+      "Shipping small, focused web tools, interactive explainers, or early MVPs.",
+    tone: "y",
   },
   {
     id: "books",
     title: "Book Recommendations",
-    blurb: "Tell me one or two books that you think I should read",
+    blurb:
+      "Send one or two books worth reading over a cup of tea — science, fiction, or craft.",
     tone: "c",
   },
 ];

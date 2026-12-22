@@ -840,7 +840,8 @@ h1 {
   .earth-land,
   .earth-clouds,
   .earth-orbit-flow,
-  .earth-moon {
+  .earth-moon,
+  :root[data-theme="space"] .stars-sky {
     animation: none;
   }
   * {
@@ -1490,8 +1491,7 @@ body {
 .stars {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   color: var(--ink);
   fill: currentColor;
@@ -1499,9 +1499,31 @@ body {
   visibility: hidden;
   transition: opacity 0.8s, visibility 0.8s;
 }
+.stars-sky {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin-left: -75vmax;
+  margin-top: -75vmax;
+  transform-origin: center;
+  will-change: transform;
+}
+@keyframes sidereal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 :root[data-theme="space"] .stars {
-  opacity: 0.85;
+  opacity: 0.88;
   visibility: visible;
+}
+:root[data-theme="space"] .stars-sky {
+  animation: sidereal-spin 360s linear infinite;
 }
 @keyframes twinkle {
   50% {
